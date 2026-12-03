@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaImpacto — Quanto Custa o Seu Prato?</title>
+  <title>AquaImpacto — O Raio-X da Água Invisível</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,11 +16,11 @@
         <span class="brand-name">AquaImpacto</span>
       </a>
       <nav class="nav-links">
-        <a href="#montar-prato">Montar Prato</a>
-        <a href="#curiosidades">Por Que Tanto?</a>
+        <a href="#montador">Montar Meu Dia</a>
+        <a href="#curiosidades">Curiosidades</a>
         <a href="#desafio">Desafio das Trocas</a>
       </nav>
-      <a href="#montar-prato" class="btn-nav">Montar Refeição</a>
+      <a href="#montador" class="btn-nav">Testar Agora</a>
     </div>
   </header>
 
@@ -28,32 +28,32 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="pill-tag">ÁGUA INVISÍVEL NO PRATO • PEGADA HÍDRICA</span>
-        <h1>Quanto de água escondida existe no seu almoço?</h1>
+        <span class="pill-tag">ÁGUA INVISÍVEL • PEGADA HÍDRICA</span>
+        <h1>Você não bebe, não vê, mas consome milhares de litros todos os dias.</h1>
         <p>
-          Mais de <strong>70% da água doce do mundo</strong> vai para a agricultura e pecuária. Clique ou arraste os alimentos para dentro do prato e descubra quantos litros invisíveis você consome em uma única refeição.
+          Mais de <strong>85% da água que usamos</strong> está escondida na produção de comida, roupas e objetos. Clique nos itens abaixo, monte a sua rotina e descubra o peso hídrico oculto nas suas escolhas.
         </p>
         <div class="hero-btns">
-          <a href="#montar-prato" class="btn-primary">Montar meu prato</a>
-          <a href="#desafio" class="btn-outline">Jogar desafio</a>
+          <a href="#montador" class="btn-primary">Montar minha bandeja</a>
+          <a href="#desafio" class="btn-outline">Ir para o desafio</a>
         </div>
       </div>
 
       <div class="hero-card card">
         <div class="hero-card-top">
-          <span>IMPACTO DE UMA REFEIÇÃO</span>
+          <span>VOCÊ SABIA?</span>
           <span class="badge-blue">Água Virtual</span>
         </div>
         <div class="hero-stat">
-          <strong>3.080 L</strong>
-          <span>é a água oculta em apenas <b>1 bife bovino (200g)</b> no prato.</span>
+          <strong>15.400 L</strong>
+          <span>é a quantidade de água necessária para produzir apenas <b>1 kg de carne bovina</b>.</span>
         </div>
         <div class="hero-stat-bar">
           <div>
             <small>Equivale a:</small>
-            <strong>34 banhos de 10 minutos</strong>
+            <strong>171 banhos de 10 minutos</strong>
           </div>
-          <span class="stat-icon">🍽️</span>
+          <span class="stat-icon">🚿</span>
         </div>
       </div>
     </div>
@@ -61,114 +61,103 @@
 
   <main class="container">
 
-    <!-- SEÇÃO 1: MONTADOR VISUAL DE PRATO -->
-    <section id="montar-prato" class="section">
+    <!-- SEÇÃO 1: MONTADOR INTERATIVO DE PEGADA INVISÍVEL -->
+    <section id="montador" class="section">
       <div class="section-head">
         <div>
-          <span class="step-tag">01 • MONTE SUA REFEIÇÃO</span>
-          <h2>Coloque os alimentos no prato</h2>
-          <p>Clique ou arraste os ingredientes para servir o seu prato (clique na comida no prato para tirar).</p>
+          <span class="step-tag">01 • SIMULADOR INTERATIVO</span>
+          <h2>Monte o seu dia e revele a água oculta</h2>
+          <p>Clique nos cartões para adicionar ou remover itens do seu consumo.</p>
         </div>
-
-        <div class="preset-plates">
-          <span>Pratos prontos:</span>
-          <button type="button" class="chip-btn" data-plate="churrasco">Churrasco</button>
-          <button type="button" class="chip-btn active" data-plate="tradicional">PF Tradicional</button>
-          <button type="button" class="chip-btn" data-plate="leve">Prato Leve</button>
+        <div class="filter-tabs">
+          <button type="button" class="tab-btn active" data-cat="todos">Todos</button>
+          <button type="button" class="tab-btn" data-cat="comida">Comida & Bebida</button>
+          <button type="button" class="tab-btn" data-cat="consumo">Roupas & Tech</button>
         </div>
       </div>
 
-      <div class="plate-workspace">
-        <!-- DESPENSA DE ALIMENTOS -->
-        <div class="pantry-col">
-          <div class="filter-tabs">
-            <button type="button" class="tab-btn active" data-cat="todos">Todos</button>
-            <button type="button" class="tab-btn" data-cat="proteina">Proteínas</button>
-            <button type="button" class="tab-btn" data-cat="base">Base & Salada</button>
-            <button type="button" class="tab-btn" data-cat="bebida">Bebida & Doce</button>
-          </div>
-          <div id="food-pantry" class="pantry-grid"></div>
-        </div>
+      <div class="builder-grid">
+        <!-- CATÁLOGO CLICÁVEL -->
+        <div id="catalog-grid" class="catalog-grid"></div>
 
-        <!-- MESA COM O PRATO INTERATIVO + RESULTADO -->
-        <div class="table-col card">
-          <div class="table-top">
-            <span class="table-label">SEU PRATO SERVIDO</span>
-            <button type="button" id="btn-clear-plate" class="btn-clear">Esvaziar prato</button>
+        <!-- PAINEL / BANDEJA AO VIVO -->
+        <aside class="tray-panel card">
+          <div class="tray-header">
+            <div>
+              <span class="tray-label">SUA BANDEJA DE CONSUMO</span>
+              <h3 id="tray-count">0 itens selecionados</h3>
+            </div>
+            <button type="button" id="btn-clear" class="btn-clear">Limpar</button>
           </div>
 
-          <!-- O PRATO VISUAL -->
-          <div class="dining-mat">
-            <div class="utensil-fork" aria-hidden="true">🍴</div>
-            <div id="visual-plate" class="plate-circle" title="Arraste comidas para cá">
-              <div class="plate-inner-rim">
-                <div id="plate-foods" class="plate-foods-area"></div>
-                <p id="plate-empty-hint" class="plate-hint">Prato vazio<br><small>Clique ou arraste comidas</small></p>
+          <div class="total-box">
+            <small>ÁGUA INVISÍVEL ACUMULADA</small>
+            <strong id="total-liters" class="tabular">0 L</strong>
+            <span id="total-pools" class="pools-tag">0 caixas d'água de 1.000 L</span>
+          </div>
+
+          <div class="equivalences">
+            <div class="eq-item">
+              <span class="eq-emoji">🚿</span>
+              <div>
+                <strong id="eq-baths" class="tabular">0 banhos</strong>
+                <small>de 10 minutos (90 L cada)</small>
               </div>
             </div>
-            <div id="plate-drink-slot" class="drink-coaster" title="Copo / Sobremesa"></div>
-          </div>
-
-          <!-- TOTAL DE ÁGUA DO PRATO -->
-          <div class="plate-score-box">
-            <div class="score-main">
-              <small>ÁGUA INVISÍVEL DESTE PRATO</small>
-              <strong id="plate-liters" class="tabular">0 L</strong>
-              <span id="plate-badge" class="status-pill pill-green">Prato Sustentável</span>
-            </div>
-
-            <div class="score-metrics">
-              <div class="mini-metric">
-                <span>🚿 Banhos de 10 min</span>
-                <strong id="plate-baths" class="tabular">0 banhos</strong>
-              </div>
-              <div class="mini-metric">
-                <span>💧 Caixas d'água (1.000L)</span>
-                <strong id="plate-boxes" class="tabular">0,0 caixas</strong>
+            <div class="eq-item">
+              <span class="eq-emoji">🥤</span>
+              <div>
+                <strong id="eq-days" class="tabular">0 dias</strong>
+                <small>de água potável para 1 pessoa (2 L/dia)</small>
               </div>
             </div>
           </div>
 
-          <div id="plate-items-tags" class="plate-tags"></div>
-        </div>
+          <div class="selected-list-wrap">
+            <h4>Itens na sua lista:</h4>
+            <ul id="selected-list" class="selected-list">
+              <li class="empty-msg">Clique nos cartões ao lado para começar.</li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- SEÇÃO 2: POR QUE GASTA TANTO? -->
+    <!-- SEÇÃO 2: COMPARAÇÕES SURPREENDENTES -->
     <section id="curiosidades" class="section">
       <div class="section-head">
         <div>
-          <span class="step-tag green">02 • NOS BASTIDORES DO ALIMENTO</span>
-          <h2>De onde vem a água de cada ingrediente?</h2>
+          <span class="step-tag green">02 • POR QUE ISSO ACONTECE?</span>
+          <h2>De onde vem tanta água?</h2>
         </div>
       </div>
 
       <div class="info-cards">
         <article class="card info-card">
-          <span class="info-num text-blue">15.400 L/kg</span>
-          <h3>Carne Bovina</h3>
-          <p>Para produzir 1 kg de carne, o boi consome toneladas de pasto e ração irrigada ao longo de até 3 anos.</p>
+          <span class="info-num text-blue">98%</span>
+          <h3>Irrigação e Ração</h3>
+          <p>Na carne e nos grãos, quase toda a água vai para regar plantações que alimentam o rebanho ao longo de anos.</p>
         </article>
         <article class="card info-card">
-          <span class="info-num text-teal">4.300 L/kg</span>
-          <h3>Carne de Frango</h3>
-          <p>Exige quase 4 vezes menos água e terra do que a carne bovina para entregar a mesma quantidade de proteína.</p>
+          <span class="info-num text-teal">8.000 L</span>
+          <h3>1 Calça Jeans</h3>
+          <p>Do cultivo do algodão ao tingimento industrial do tecido, uma única peça consome 8 caixas d'água.</p>
         </article>
         <article class="card info-card">
-          <span class="info-num text-green">320 L/kg</span>
-          <h3>Legumes e Verduras</h3>
-          <p>Vegetais crescem rápido e precisam de uma fração mínima de água, deixando o prato colorido e leve para o planeta.</p>
+          <span class="info-num text-green">12.000 L</span>
+          <h3>1 Smartphone</h3>
+          <p>A mineração de metais raros e o resfriamento das fábricas de chips exigem água ultrapura em larga escala.</p>
         </article>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: DESAFIO DAS TROCAS NO PRATO -->
+    <!-- SEÇÃO 3: DESAFIO DAS TROCAS INTELIGENTES -->
     <section id="desafio" class="section">
       <div class="section-head">
         <div>
           <span class="step-tag">03 • JOGO RÁPIDO</span>
-          <h2>Desafio: Qual prato economiza mais água?</h2>
-          <p>Escolha a opção mais sustentável em cada situação e veja quantos litros você poupa.</p>
+          <h2>Desafio: Qual opção economiza mais água?</h2>
+          <p>Escolha a alternativa mais sustentável em cada situação e veja quantos litros você salva.</p>
         </div>
       </div>
 
