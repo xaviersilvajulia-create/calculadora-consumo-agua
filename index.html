@@ -3,378 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaImpacto — Consciência Hídrica</title>
+  <title>AquaImpacto — Consciência Hídrica em Tempo Real</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- CABEÇALHO LIMPO -->
-  <header class="floating-header">
-    <div class="container header-pill">
-      <div class="brand">
-        <div class="brand-drop"></div>
-        <div>
-          <span class="brand-tag">PROJETO AMBIENTAL</span>
-          <h1>AquaImpacto</h1>
-        </div>
-      </div>
+  <!-- BARRA DE PROGRESSO DE LEITURA -->
+  <div class="scroll-progress-track">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
 
-      <nav class="pill-nav">
-        <a href="#simulador">Simulador</a>
-        <a href="#dados">Gastos Reais</a>
+  <!-- CABEÇALHO FIXO MINIMALISTA -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span class="brand-name">AquaImpacto</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#impacto-direto">Números</a>
         <a href="#dia-zero">Dia Zero</a>
-        <a href="#galeria">Pilares</a>
+        <a href="#pilares">Pilares</a>
         <a href="#quiz">Quiz</a>
       </nav>
+
+      <a href="#calculadora" class="btn-nav-cta">Simular Agora</a>
     </div>
   </header>
 
-  <!-- HERO COM ILUSTRAÇÃO EMBUTIDA -->
-  <section class="hero-section">
+  <!-- CAPA (HERO SECTION) ESTILO PRODUTO DIGITAL -->
+  <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="eco-pill">ÁGUA LIMPA • CONSUMO CONSCIENTE</span>
-        <h2>Quanto mais você usa sem controle, mais água vai pelo ralo.</h2>
-        <p>
-          Menos de <strong>1% da água do planeta</strong> está acessível para consumo. Simule sua rotina e veja o impacto real de cada hábito.
+      <div class="hero-copy reveal">
+        <span class="badge-pill">CONSCIÊNCIA HÍDRICA • DADOS EM TEMPO REAL</span>
+        <h1>Quanto mais você usa sem controle, mais água vai pelo ralo</h1>
+        <p class="hero-sub">
+          Menos de 1% da água doce do planeta está acessível para consumo. Descubra o impacto real da sua rotina diária em litros, reais e dias de reserva da sua cidade.
         </p>
-        <div class="preset-group">
-          <span>Perfil:</span>
-          <button type="button" class="btn-chip" data-preset="economico">Consciente</button>
-          <button type="button" class="btn-chip active" data-preset="medio">Média Brasil</button>
-          <button type="button" class="btn-chip" data-preset="alto">Alto Gasto</button>
+
+        <div class="hero-actions">
+          <a href="#calculadora" class="btn-primary">Calcular meu consumo</a>
+          <a href="#dia-zero" class="btn-outline">Ver Dia Zero</a>
+        </div>
+
+        <div class="profile-switcher">
+          <span class="switcher-label">Simular perfil:</span>
+          <div class="chip-group">
+            <button type="button" class="chip-btn" data-preset="consciente">Consciente</button>
+            <button type="button" class="chip-btn active" data-preset="media">Média Brasil</button>
+            <button type="button" class="chip-btn" data-preset="alto">Alto Gasto</button>
+          </div>
         </div>
       </div>
 
-      <div class="hero-image-card">
-        <svg viewBox="0 0 640 360" class="scene-svg" role="img" aria-label="Paisagem com rio cristalino e natureza">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#bae6fd" />
-              <stop offset="100%" stop-color="#f0f9ff" />
-            </linearGradient>
-            <linearGradient id="hillBack" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#6ee7b7" />
-              <stop offset="100%" stop-color="#34d399" />
-            </linearGradient>
-            <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22b07d" />
-              <stop offset="100%" stop-color="#158059" />
-            </linearGradient>
-            <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7dd3fc" />
-              <stop offset="50%" stop-color="#1d9bf0" />
-              <stop offset="100%" stop-color="#0284c7" />
-            </linearGradient>
-          </defs>
-          <rect width="640" height="360" fill="url(#skyGrad)" />
-          <circle cx="510" cy="78" r="38" fill="#ffffff" opacity="0.85" />
-          <path d="M0 200 Q160 120 340 185 T640 155 L640 360 L0 360 Z" fill="url(#hillBack)" />
-          <path d="M0 230 Q210 175 410 235 T640 205 L640 360 L0 360 Z" fill="url(#hillFront)" />
-          <path d="M295 190 C260 225 385 245 315 285 C245 320 140 335 110 360 L470 360 C435 325 370 310 390 275 C415 235 325 215 325 190 Z" fill="url(#riverGrad)" />
-          <ellipse cx="325" cy="268" rx="34" ry="4" fill="#e0f2fe" opacity="0.7" />
-          <ellipse cx="275" cy="318" rx="52" ry="5" fill="#e0f2fe" opacity="0.6" />
-          <circle cx="115" cy="215" r="28" fill="#10b981" />
-          <circle cx="142" cy="222" r="22" fill="#34d399" />
-          <circle cx="515" cy="195" r="32" fill="#10b981" />
-          <circle cx="485" cy="208" r="24" fill="#6ee7b7" />
-        </svg>
-        <div class="hero-float-badge">
-          <small>META DA ONU</small>
-          <strong>110 L / dia por pessoa</strong>
+      <!-- MINI-PAINEL INTERATIVO AO VIVO -->
+      <div class="hero-panel card reveal">
+        <div class="panel-header">
+          <span class="panel-title">MONITOR DIÁRIO AO VIVO</span>
+          <span id="hero-status-badge" class="status-chip status-blue">Na Média</span>
         </div>
+
+        <div class="hero-compare-numbers">
+          <div class="compare-col">
+            <small>SEU CONSUMO SIMULADO</small>
+            <strong id="hero-user-val" class="tabular">154 L/dia</strong>
+          </div>
+          <div class="compare-divider"></div>
+          <div class="compare-col">
+            <small>META DA ONU</small>
+            <strong class="tabular text-green">110 L/dia</strong>
+          </div>
+        </div>
+
+        <div class="hero-meter">
+          <div class="meter-labels">
+            <span>0 L</span>
+            <span class="onu-marker">Meta ONU (110 L)</span>
+            <span>350+ L</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-onu-tick" title="Meta ONU: 110 L/dia"></div>
+            <div id="hero-meter-fill" class="meter-fill" style="width: 44%;"></div>
+          </div>
+        </div>
+
+        <p id="hero-panel-note" class="panel-footnote">
+          Ajuste os controles abaixo para ver o impacto em tempo real.
+        </p>
       </div>
     </div>
   </section>
 
   <main class="container">
 
-    <!-- SEÇÃO 1: SIMULADOR -->
-    <section id="simulador" class="section-block">
-      <div class="section-head">
-        <span class="step-badge">01 • CALCULADORA</span>
-        <h3>Quanto você gasta por dia?</h3>
+    <!-- SEÇÃO 1: CALCULADORA COM GRÁFICO DE ROSCA E DICA CIRÚRGICA -->
+    <section id="calculadora" class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">01 • SIMULADOR INTERATIVO</span>
+        <h2>Raio-X do seu consumo doméstico</h2>
       </div>
 
-      <div class="sim-grid">
-        <div class="card">
-          <div class="slider-item">
-            <div class="slider-head">
+      <div class="calc-layout">
+        <!-- CONTROLES / SLIDERS -->
+        <div class="card sliders-card">
+          <div class="control-row">
+            <div class="control-top">
               <label for="banhos">Banhos por dia</label>
-              <span class="val-tag blue" id="val-banhos">2 banhos</span>
+              <span id="lbl-banhos" class="val-pill tabular">2 banhos</span>
             </div>
             <input type="range" id="banhos" min="0" max="5" step="1" value="2" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="tempoBanho">Tempo de cada banho (9 L/min)</label>
-              <span class="val-tag blue" id="val-tempoBanho">10 min</span>
+          <div class="control-row">
+            <div class="control-top">
+              <label for="tempoBanho">Duração do banho (9 L/min)</label>
+              <span id="lbl-tempoBanho" class="val-pill tabular">10 min</span>
             </div>
             <input type="range" id="tempoBanho" min="1" max="30" step="1" value="10" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
+          <div class="control-row">
+            <div class="control-top">
               <label for="descargas">Descargas por dia (10 L/uso)</label>
-              <span class="val-tag blue" id="val-descargas">5 vezes</span>
+              <span id="lbl-descargas" class="val-pill tabular">5 vezes</span>
             </div>
             <input type="range" id="descargas" min="1" max="15" step="1" value="5" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="higiene">Torneira aberta — dentes/mãos (6 L/min)</label>
-              <span class="val-tag green" id="val-higiene">4 min/dia</span>
+          <div class="control-row">
+            <div class="control-top">
+              <label for="higiene">Torneira — dentes e mãos (6 L/min)</label>
+              <span id="lbl-higiene" class="val-pill tabular">4 min/dia</span>
             </div>
             <input type="range" id="higiene" min="0" max="20" step="1" value="4" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
+          <div class="control-row">
+            <div class="control-top">
               <label for="louca">Lavar louça aberta (8 L/min)</label>
-              <span class="val-tag green" id="val-louca">10 min/dia</span>
+              <span id="lbl-louca" class="val-pill tabular">10 min/dia</span>
             </div>
             <input type="range" id="louca" min="0" max="40" step="1" value="10" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="maquina">Máquina de lavar por semana (135 L)</label>
-              <span class="val-tag blue" id="val-maquina">2 vezes/sem</span>
+          <div class="control-row">
+            <div class="control-top">
+              <label for="maquina">Máquina de lavar (135 L/ciclo)</label>
+              <span id="lbl-maquina" class="val-pill tabular">2x / sem</span>
             </div>
             <input type="range" id="maquina" min="0" max="10" step="1" value="2" />
           </div>
 
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="mangueira">Mangueira por semana (18 L/min)</label>
-              <span class="val-tag green" id="val-mangueira">15 min/sem</span>
+          <div class="control-row">
+            <div class="control-top">
+              <label for="mangueira">Mangueira (18 L/min)</label>
+              <span id="lbl-mangueira" class="val-pill tabular">15 min/sem</span>
             </div>
             <input type="range" id="mangueira" min="0" max="90" step="5" value="15" />
           </div>
         </div>
 
-        <div class="results-stack">
-          <div class="kpi-row">
-            <div class="card kpi-box">
-              <span>GASTO DIÁRIO</span>
-              <strong class="text-blue" id="kpi-diario">0 L</strong>
-              <small id="kpi-status">Meta: 110 L</small>
+        <!-- PAINEL DE RESULTADOS + ROSCA CSS -->
+        <div class="results-column">
+          <div class="kpi-grid">
+            <div id="kpi-card-diario" class="card kpi-card state-blue">
+              <div class="kpi-top-row">
+                <span class="kpi-title">GASTO DIÁRIO</span>
+                <span id="kpi-diario-tag" class="kpi-badge">Média</span>
+              </div>
+              <strong id="kpi-diario" class="kpi-number tabular">0 L</strong>
+              <small id="kpi-diario-sub">Meta ONU: 110 L/dia</small>
             </div>
-            <div class="card kpi-box">
-              <span>GASTO MENSAL</span>
-              <strong class="text-teal" id="kpi-mensal">0 L</strong>
-              <small id="kpi-m3">0,00 m³</small>
+
+            <div class="card kpi-card">
+              <span class="kpi-title">GASTO MENSAL</span>
+              <strong id="kpi-mensal" class="kpi-number tabular text-blue">0,00 m³</strong>
+              <small id="kpi-mensal-sub">0 litros/mês</small>
             </div>
-            <div class="card kpi-box">
-              <span>GASTO ANUAL</span>
-              <strong class="text-green" id="kpi-anual">0 mil L</strong>
-              <small id="kpi-caixas">0 caixas d'água</small>
+
+            <div class="card kpi-card">
+              <span class="kpi-title">GASTO ANUAL</span>
+              <strong id="kpi-anual" class="kpi-number tabular text-green">0 caixas</strong>
+              <small id="kpi-anual-sub">Caixas d'água de 1.000 L</small>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-head-inline">
-              <h4>Gasto por atividade</h4>
-              <span class="villain-badge" id="maior-vilao">Maior gasto: —</span>
+          <!-- GRÁFICO DE ROSCA + LEGENDA DETALHADA -->
+          <div class="card chart-card">
+            <div class="donut-box">
+              <div id="donut-chart" class="donut-ring">
+                <div class="donut-hole">
+                  <small>TOTAL/DIA</small>
+                  <strong id="donut-center-val" class="tabular">0 L</strong>
+                </div>
+              </div>
             </div>
-            <div id="breakdown-bars" class="bars-list"></div>
+
+            <div class="legend-box">
+              <h4>Divisão por atividade</h4>
+              <div id="activity-legend" class="legend-list"></div>
+            </div>
           </div>
 
-          <div class="consequence-cards">
-            <div class="card soft-blue">
-              <span class="mini-tag">IMPACTO SOCIAL</span>
-              <strong id="imp-pessoas">0 pessoas/dia</strong>
-              <p>Suprem o mínimo vital (50 L/dia) só com o seu excedente.</p>
-            </div>
-            <div class="card soft-green">
-              <span class="mini-tag">CUSTO E ECONOMIA</span>
-              <strong id="imp-custo-anual">R$ 0,00 / ano</strong>
-              <p id="imp-economia">Com banho de 6 min e torneira fechada, você poupa 0 L/ano.</p>
-            </div>
+          <!-- 1 CARD DE RECOMENDAÇÃO CIRÚRGICA -->
+          <div class="card surgical-card">
+            <div class="surgical-badge">RECOMENDAÇÃO CIRÚRGICA</div>
+            <h4 id="surgical-title">Foco no seu maior gasto</h4>
+            <p id="surgical-desc">Ajuste um hábito para ver sua economia anual.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SEÇÃO 2: DADOS DIRETO AO PONTO -->
-    <section id="dados" class="section-block">
-      <div class="section-head">
-        <span class="step-badge green">02 • GASTOS REAIS</span>
-        <h3>Quanto mais você usa, mais você perde</h3>
+    <section id="impacto-direto" class="section reveal">
+      <div class="section-header">
+        <span class="section-tag tag-green">02 • IMPACTO EM NÚMEROS</span>
+        <h2>Onde a água realmente desaparece</h2>
       </div>
 
       <div class="facts-grid">
-        <div class="card fact-card">
-          <span class="fact-number text-blue">135 L</span>
-          <h4>Banho de 15 min</h4>
-          <p>Banho de 5 min gasta <strong>45 L</strong>. Estender triplica o gasto.</p>
-        </div>
+        <article class="card fact-card">
+          <strong class="fact-val text-blue tabular">135 L</strong>
+          <h3>Banho de 15 min</h3>
+          <p>Um banho rápido de 5 min consome 45 L. Estender por mais 10 min triplica o desperdício.</p>
+        </article>
 
-        <div class="card fact-card">
-          <span class="fact-number text-teal">270 L</span>
-          <h4>15 min de mangueira</h4>
-          <p>Vassoura e balde economizam <strong>96% dessa água</strong>.</p>
-        </div>
+        <article class="card fact-card">
+          <strong class="fact-val text-teal tabular">270 L</strong>
+          <h3>15 min de mangueira</h3>
+          <p>Substituir a mangueira por vassoura e balde economiza até 96% da água na limpeza.</p>
+        </article>
 
-        <div class="card fact-card">
-          <span class="fact-number text-green">1.380 L</span>
-          <h4>Torneira pingando/mês</h4>
-          <p>Mais de <strong>1 caixa d'água cheia</strong> perdida no mês.</p>
-        </div>
+        <article class="card fact-card">
+          <strong class="fact-val text-green tabular">1.380 L</strong>
+          <h3>Torneira pingando</h3>
+          <p>Uma gota por segundo desperdiça mais de uma caixa d'água cheia por mês.</p>
+        </article>
 
-        <div class="card fact-card">
-          <span class="fact-number text-blue">15.400 L</span>
-          <h4>1 kg de carne bovina</h4>
-          <p>Água invisível usada na produção de alimentos.</p>
-        </div>
+        <article class="card fact-card">
+          <strong class="fact-val text-blue tabular">15.400 L</strong>
+          <h3>1 kg de carne bovina</h3>
+          <p>Água invisível utilizada na irrigação de pastagens e na cadeia produtiva.</p>
+        </article>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: DIA ZERO -->
-    <section id="dia-zero" class="section-block">
-      <div class="section-head">
-        <span class="step-badge">03 • CONTAGEM REGRESSIVA</span>
-        <h3>Simulador de "Dia Zero"</h3>
-        <p>Em quantos dias o reservatório seca (volume morto de 10%) se todos tiverem a sua rotina?</p>
+    <!-- SEÇÃO 3: SIMULADOR DE DIA ZERO -->
+    <section id="dia-zero" class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">03 • CONTAGEM REGRESSIVA</span>
+        <h2>Simulador de "Dia Zero"</h2>
+        <p class="section-sub">Em quantos dias o reservatório atinge o volume morto (10%) se todos repetirem a sua rotina?</p>
       </div>
 
-      <div class="card dz-box">
-        <div class="dz-top">
-          <div class="dz-tabs">
-            <button type="button" class="dz-tab active" data-scenario="escola">
-              Escola<br><small>800 pessoas • 500 mil L</small>
+      <div class="card dz-wrapper">
+        <div class="dz-controls-bar">
+          <div class="dz-scales">
+            <button type="button" class="scale-btn active" data-scale="escola">
+              <strong>Escola</strong>
+              <span>800 pessoas • 500 mil L</span>
             </button>
-            <button type="button" class="dz-tab" data-scenario="bairro">
-              Bairro<br><small>15.000 hab. • 30 mi L</small>
+            <button type="button" class="scale-btn" data-scale="bairro">
+              <strong>Bairro</strong>
+              <span>15.000 hab. • 30 mi L</span>
             </button>
-            <button type="button" class="dz-tab" data-scenario="cidade">
-              Cidade<br><small>250.000 hab. • 600 mi L</small>
+            <button type="button" class="scale-btn" data-scale="cidade">
+              <strong>Cidade</strong>
+              <span>250.000 hab. • 600 mi L</span>
             </button>
           </div>
 
-          <div class="dz-rain">
-            <div class="slider-head">
-              <label for="dz-rain">Chuva</label>
-              <span class="val-tag green" id="val-dz-rain">0%</span>
+          <div class="dz-rain-box">
+            <div class="control-top">
+              <label for="dz-rain">Reposição por chuva</label>
+              <span id="lbl-dz-rain" class="val-pill tabular">0%</span>
             </div>
             <input type="range" id="dz-rain" min="0" max="40" step="5" value="15" />
           </div>
         </div>
 
-        <div class="dz-body">
-          <div class="tank-visual">
-            <div class="tank-frame">
-              <div class="tank-fill" id="dz-water-fill">
-                <div class="wave w1"></div>
-                <div class="wave w2"></div>
+        <div class="dz-stage">
+          <!-- TANQUE ANIMADO -->
+          <div class="tank-col">
+            <div class="tank">
+              <div id="dz-water" class="tank-water" style="height: 70%;">
+                <div class="wave wave-front"></div>
+                <div class="wave wave-back"></div>
               </div>
-              <div class="tank-dead-line"><span>VOLUME MORTO (10%)</span></div>
-              <div class="tank-label-box">
-                <small>RESERVA</small>
-                <strong id="dz-tank-pct">75%</strong>
+              <div class="dead-line"><span>VOLUME MORTO 10%</span></div>
+              <div class="tank-readout">
+                <small>NÍVEL</small>
+                <strong id="dz-tank-pct" class="tabular">70%</strong>
               </div>
             </div>
-            <span class="tank-foot" id="dz-collective-flow">Gasto coletivo: 0 L/dia</span>
+            <span id="dz-demand-text" class="tank-caption tabular">Demanda: 0 L/dia</span>
           </div>
 
-          <div class="dz-metrics">
-            <div class="dz-tiles">
-              <div class="dz-tile">
-                <span>TEMPO ATÉ SECAR</span>
-                <strong id="dz-days-count">0 DIAS</strong>
+          <!-- CONTADORES -->
+          <div class="dz-info-col">
+            <div class="dz-counters">
+              <div class="dz-box">
+                <span>TEMPO RESTANTE</span>
+                <strong id="dz-days" class="tabular">0 DIAS</strong>
               </div>
-              <div class="dz-tile">
+              <div class="dz-box">
                 <span>DATA DO COLAPSO</span>
-                <strong id="dz-collapse-date">--/--/----</strong>
+                <strong id="dz-date" class="tabular">--/--/----</strong>
               </div>
             </div>
 
-            <div class="dz-gain">
-              <span>Reduzindo 25% do consumo coletivo:</span>
-              <strong id="dz-saved-days">+0 dias ganhos</strong>
+            <div class="dz-bonus">
+              <span>Se a comunidade reduzir 25% do gasto diário:</span>
+              <strong id="dz-saved" class="tabular">+0 dias de abastecimento</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 4: GALERIA VISUAL COM IMAGENS EMBUTIDAS -->
-    <section id="galeria" class="section-block">
-      <div class="section-head">
-        <span class="step-badge green">04 • VISÃO AMBIENTAL</span>
-        <h3>Três Pilares da Água</h3>
+    <!-- SEÇÃO 4: GALERIA DE 3 PILARES VISUAIS (SVG EMBUTIDO) -->
+    <section id="pilares" class="section reveal">
+      <div class="section-header">
+        <span class="section-tag tag-green">04 • VISÃO SUSTENTÁVEL</span>
+        <h2>Os três pilares da água</h2>
       </div>
 
-      <div class="gallery-grid">
-        <article class="card media-card">
-          <svg viewBox="0 0 400 220" class="card-svg" role="img" aria-label="Nascentes preservadas">
-            <rect width="400" height="220" fill="#e0f2fe" />
-            <path d="M0 135 Q120 90 250 130 T400 110 L400 220 L0 220 Z" fill="#34d399" />
-            <path d="M0 160 Q180 120 400 165 L400 220 L0 220 Z" fill="#1d9bf0" />
-            <circle cx="95" cy="110" r="32" fill="#22b07d" />
-            <circle cx="130" cy="120" r="24" fill="#6ee7b7" />
-            <path d="M40 185 Q130 172 220 185 T380 182" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round" />
+      <div class="pillars-grid">
+        <article class="card pillar-card">
+          <svg viewBox="0 0 360 190" class="pillar-svg" role="img" aria-label="Ilustração de nascente preservada">
+            <rect width="360" height="190" fill="#e0f2fe" />
+            <path d="M0 120 Q110 75 230 115 T360 95 L360 190 L0 190 Z" fill="#6ee7b7" />
+            <path d="M0 142 Q170 105 360 145 L360 190 L0 190 Z" fill="#1d9bf0" />
+            <circle cx="85" cy="98" r="28" fill="#22b07d" />
+            <circle cx="115" cy="108" r="20" fill="#a7f3d0" />
+            <path d="M40 164 Q130 154 220 164 T330 160" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7" />
           </svg>
-          <div class="media-body">
-            <h4>Preservação</h4>
-            <p>Matas ciliares protegem nascentes e mantêm rios cheios o ano todo.</p>
+          <div class="pillar-body">
+            <h3>Preservação</h3>
+            <p>Matas ciliares filtram a água da chuva e mantêm nascentes e rios abastecidos o ano todo.</p>
           </div>
         </article>
 
-        <article class="card media-card">
-          <svg viewBox="0 0 400 220" class="card-svg" role="img" aria-label="Reservatório seco">
-            <rect width="400" height="220" fill="#f0f9ff" />
-            <path d="M0 125 L400 125 L400 220 L0 220 Z" fill="#bae6fd" />
-            <path d="M55 125 L80 165 L50 205 M80 165 L125 185 M210 125 L195 170 L230 215 M320 125 L340 160 L305 210" stroke="#4b7082" stroke-width="3" fill="none" stroke-linecap="round" />
-            <rect x="0" y="195" width="400" height="25" fill="#1d9bf0" opacity="0.45" />
-            <circle cx="310" cy="58" r="26" fill="#7dd3fc" opacity="0.6" />
+        <article class="card pillar-card">
+          <svg viewBox="0 0 360 190" class="pillar-svg" role="img" aria-label="Ilustração de reservatório em estiagem">
+            <rect width="360" height="190" fill="#f0f9ff" />
+            <rect x="0" y="108" width="360" height="82" fill="#bae6fd" />
+            <path d="M50 108 L74 142 L48 178 M74 142 L114 158 M185 108 L172 146 L202 184 M285 108 L302 140 L272 180" stroke="#4b7082" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <rect x="0" y="168" width="360" height="22" fill="#1d9bf0" opacity="0.4" />
+            <circle cx="285" cy="52" r="22" fill="#7dd3fc" opacity="0.7" />
           </svg>
-          <div class="media-body">
-            <h4>Escassez</h4>
-            <p>Quando o gasto supera a chuva, as represas atingem o volume morto.</p>
+          <div class="pillar-body">
+            <h3>Escassez</h3>
+            <p>Quando o consumo urbano supera a reposição natural, as represas atingem o volume morto.</p>
           </div>
         </article>
 
-        <article class="card media-card">
-          <svg viewBox="0 0 400 220" class="card-svg" role="img" aria-label="Água invisível">
-            <rect width="400" height="220" fill="#edfaf3" />
-            <path d="M120 175 C120 105 215 70 290 85 C275 155 205 190 120 175 Z" fill="#22b07d" />
-            <path d="M120 175 L255 100" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" />
-            <path d="M200 35 C200 35 232 74 232 95 A32 32 0 1 1 168 95 C168 74 200 35 200 35 Z" fill="#1d9bf0" />
-            <circle cx="190" cy="88" r="7" fill="#bae6fd" />
+        <article class="card pillar-card">
+          <svg viewBox="0 0 360 190" class="pillar-svg" role="img" aria-label="Ilustração de água invisível">
+            <rect width="360" height="190" fill="#edfaf3" />
+            <path d="M105 152 C105 92 192 60 260 74 C246 135 182 165 105 152 Z" fill="#22b07d" />
+            <path d="M105 152 L228 86" stroke="#a7f3d0" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M180 30 C180 30 208 64 208 82 A28 28 0 1 1 152 82 C152 64 180 30 180 30 Z" fill="#1d9bf0" />
+            <circle cx="171" cy="76" r="6" fill="#e0f2fe" />
           </svg>
-          <div class="media-body">
-            <h4>Água Invisível</h4>
-            <p>Mais de 85% da água consumida está na produção de alimentos e roupas.</p>
+          <div class="pillar-body">
+            <h3>Água Invisível</h3>
+            <p>Mais de 85% da água que consumimos está oculta na produção de alimentos, roupas e bens.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SEÇÃO 5: QUIZ FINAL -->
-    <section id="quiz" class="section-block">
-      <div class="section-head">
-        <span class="step-badge">05 • QUIZ</span>
-        <h3>Teste seus conhecimentos</h3>
+    <!-- SEÇÃO 5: QUIZ INTERATIVO FINAL -->
+    <section id="quiz" class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">05 • DESAFIO RÁPIDO</span>
+        <h2>Teste seus conhecimentos</h2>
       </div>
 
-      <div class="card quiz-wrapper">
-        <div id="quiz-questions" class="quiz-list"></div>
+      <div class="card quiz-card">
+        <div id="quiz-list" class="quiz-list"></div>
 
-        <div class="quiz-footer">
-          <button type="button" id="btn-check-quiz" class="btn-gradient">Verificar Respostas</button>
-          <div id="quiz-result" class="quiz-result hidden"></div>
+        <div class="quiz-actions">
+          <button type="button" id="btn-quiz-submit" class="btn-primary">Verificar Respostas</button>
+          <div id="quiz-score" class="quiz-score hidden"></div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <p>AquaImpacto • Educação Ambiental e Sustentabilidade</p>
+      <p>AquaImpacto • Educação Ambiental, Dados e Sustentabilidade</p>
     </div>
   </footer>
 
